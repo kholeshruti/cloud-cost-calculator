@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Cost Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Cloud Cost Calculator</h1>
+
+    <form method="POST">
+        <label>EC2 Instance Type:</label>
+        <select name="instance_type">
+            {% for type in instance_types %}
+                <option value="{{ type }}">{{ type }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>Hours per month:</label>
+        <input type="number" name="hours" step="0.1" required>
+        <br><br>
+
+        <label>S3 Storage (GB):</label>
+        <input type="number" name="storage_gb" step="0.1" required>
+        <br><br>
+
+        <label>Data Transfer Out (GB):</label>
+        <input type="number" name="data_transfer_gb" step="0.1" required>
+        <br><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+{% if error %}
+    <p style="color: #f87171;">{{ error }}</p>
+{% endif %}
+
+    {% if result %}
+        <h2>Estimated Monthly Cost</h2>
+        <p><em>Live EC2 rate: ${{ result.ec2_hourly_price }}/hour</em></p>
+        <p>EC2 cost: ${{ result.ec2_cost }}</p>
+        <p>S3 cost: ${{ result.s3_cost }}</p>
+        <p>Data transfer cost: ${{ result.transfer_cost }}</p>
+        <h3>Total: ${{ result.total_cost }}</h3>
+    {% endif %}
+
+</body>
+</html>

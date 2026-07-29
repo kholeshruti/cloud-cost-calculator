@@ -1,0 +1,18 @@
+# Elastic Beanstalk Files
+.elasticbeanstalk/*
+!.elasticbeanstalk/*.cfg.yml
+!.elasticbeanstalk/*.global.yml
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+
+# AWS credentials (just in case, though these normally live outside the project)
+.aws/
+*.pem
+
+# OS/editor junk
+.DS_Store
+.vscode/

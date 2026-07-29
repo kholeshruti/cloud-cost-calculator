@@ -6,6 +6,17 @@ A web application that estimates monthly AWS costs (EC2, S3, and data transfer) 
 
 Users select an EC2 instance type and enter their expected usage (hours/month, storage, data transfer), and the app calculates a real-time cost estimate by querying AWS directly via `boto3`.
 
+## 📸 Screenshots
+
+**The calculator form:**
+![Cloud Cost Calculator Form](screenshots/form.png)
+
+**Live pricing result (t2.micro):**
+![Result for t2.micro](screenshots/result-t2micro.png)
+
+**Live pricing result (t3.medium) — showing prices update per instance type:**
+![Result for t3.medium](screenshots/result-t3medium.png)
+
 ## 🛠️ Tech Stack
 
 - **Backend:** Python, Flask
